@@ -90,9 +90,14 @@ bold.public.search <- function(taxonomy = NULL,
     step1 <- tryCatch(
       parse_query(trial_query_input),
       error = function(e) {
-        stop(conditionMessage(e), call. = FALSE)
+        NULL
       }
     )
+    # BOLD API not reachable: informative message instead of an error (CRAN policy)
+    if (is.null(step1)) {
+      message("Unable to reach the BOLD portal API (portal.boldsystems.org). Please try again later.")
+      return(invisible(NULL))
+    }
     # Preprocessing the query
     step2 <- tryCatch(
       preprocess_query(step1),
@@ -129,9 +134,14 @@ bold.public.search <- function(taxonomy = NULL,
     step1 <- tryCatch(
       parse_query(trial_query_input),
       error = function(e) {
-        stop(conditionMessage(e), call. = FALSE)
+        NULL
       }
     )
+    # BOLD API not reachable: informative message instead of an error (CRAN policy)
+    if (is.null(step1)) {
+      message("Unable to reach the BOLD portal API (portal.boldsystems.org). Please try again later.")
+      return(invisible(NULL))
+    }
     # Preprocess
     step2 <- tryCatch(
       preprocess_query(step1),

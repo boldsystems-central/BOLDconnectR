@@ -81,7 +81,7 @@ The example dataset `test.data2` is used here for demonstrating the BOLDconnectR
 
 `bold.public.search()` is used to retrieve public record IDs. `bold.full.search` can also be used instead in cases where user has private data stored. The `ids` returned using the `bold.public.search` are used in the `bold.fetch` to get the BCDM data. Here the search is also filtered based on the amplicon basepair number (`bold.fetch` *not used here as it requires an API key. A test dataset* `test.data2` *used instead*).
 
-```{r fetch-data, message=F,warning=F,eval=T}
+```{r fetch-data, message=F,warning=F,eval=FALSE}
 # Search
 data_ids <- bold.public.search(taxonomy = list("Streptocephalus"))
 # Fetch
@@ -90,6 +90,9 @@ data_ids <- bold.public.search(taxonomy = list("Streptocephalus"))
 #   identifiers = data_ids$processid,
 #   filt_basecount = c(500, 670)
 # )
+```
+
+```{r test-data, message=F,warning=F}
 streptocephalus_data <- test.data2
 
 DT::datatable((head(streptocephalus_data, 10)))

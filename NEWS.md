@@ -35,3 +35,17 @@
 * Fixed a bug that was giving an error for the grids argument in `bold.analyze.diversity`.
 * Fixed a bug that was giving an error for query terms having large number of records in `bold.public.search`
 * Fixed the vignette that was giving issues on some systems
+
+# BOLDconnectR 1.0.3
+
+## Bug fixes
+
+* `bold.public.search()` now stops with an informative message instead of an R error when the BOLD API request or the data download fails.
+* `bold.fields.info()` now stops with an informative message when the BCDM field definitions file cannot be downloaded.
+* Error messages from `bold.public.search()` no longer show the internal function call.
+
+# BOLDconnectR 1.0.4
+
+## Bug fixes
+
+* `bold.public.search()` now returns `NULL` with an informative message when the BOLD API cannot be reached, instead of an error.
